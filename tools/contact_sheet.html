@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generated chord shapes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a proof sheet from a chord dictionary's printer, calm and exact.
+   IDEA: the printed page of diagrams an editor marks up with a red pen before the book goes out.
+   PICTURE: the diagrams themselves, drawn with the app's geometry, filling the first screen.
+   COLOUR and TYPE: paper white and black ink, one red for marks; Archivo throughout.
+   LAYOUT: a short header, then chord rows that wrap; a bar at the bottom counts the marks. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#141414,#ecebe7);--soft:light-dark(#6b6b6b,#9a9a96);
+--rule:light-dark(#e4e2dc,#2a2b2e);--card:light-dark(#fafaf7,#191a1d);--red:light-dark(#c8231b,#ff5a4e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(32px,5vw,44px);line-height:1.05;margin:0 0 12px;font-weight:700;text-wrap:balance}
+header p{max-width:68ch;margin:0 0 8px}
+.facts{color:var(--soft);font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:15px}
+nav a{color:var(--ink)}
+h2{font-size:24px;line-height:1.2;margin:40px 0 4px}
+h2+p{color:var(--soft);margin:0 0 16px;max-width:68ch}
+article{border-top:1px solid var(--rule);padding:14px 0 10px}
+h3{font-size:17px;font-weight:700;margin:0 0 8px;display:flex;gap:10px;align-items:baseline}
+.note{font-weight:400;font-size:13px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.shape{all:unset;cursor:pointer;display:grid;justify-items:center;gap:2px;width:128px;padding:8px 6px 8px;border-radius:10px;
+background:var(--card);border:1.5px solid transparent;color:var(--ink);position:relative}
+.shape:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.shape svg{width:112px;height:auto;fill:currentColor}
+.shape svg .n{font:600 3.9px Archivo,sans-serif;fill:var(--card);text-anchor:middle}
+.shape svg .b{font:500 3.9px Archivo,sans-serif;fill:currentColor}
+.fr{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.tag{font-size:13px;color:var(--soft)}
+.shape:not(.ok) .tag{color:var(--ink);font-weight:500}
+.shape[aria-pressed=true]{border-color:var(--red)}
+.shape[aria-pressed=true] .tag{color:var(--red);font-weight:700}
+.shape[aria-pressed=true] .tag::after{content:" · flagged"}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--rule);
+padding:12px max(5vw,16px);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar b{color:var(--red)}
+.bar button{font:500 16px Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--ink);
+background:var(--ink);color:var(--bg);cursor:pointer}
+.bar button.ghost{background:transparent;color:var(--ink)}
+.bar button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+textarea{width:100%;min-height:90px;font:14px/1.5 Archivo,sans-serif;margin-top:8px;display:none;background:var(--card);color:var(--ink);
+border:1px solid var(--rule);border-radius:8px;padding:8px}
+textarea.on{display:block}
+@media(max-width:600px){.shape{width:104px}.shape svg{width:90px}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Generated chord shapes, for review</h1>
+  <p>Shapes the generator worked out for chords chords-db doesn't have, drawn the way the app draws them. Click any
+  shape that's wrong, unusual or awkward to play, then copy the list and paste it into the chat.</p>
+  <p class="facts">{{N_CHORDS}} chords, {{N_VOICINGS}} shapes generated. {{N_AGREE}} of the shapes are also in
+  jguitar's list (marked “in jguitar”); the rest, marked “new”, need your yes before they ship.</p>
+  <nav><a href="#songs">In the songs ({{N_SONGS}})</a><a href="#types">New types on C ({{N_TYPES}})</a><a href="#slash">Slash chords, a sample (48)</a></nav>
+</header>
+<main class="band" style="padding-top:0">
+  <h2 id="songs">In the songs</h2>
+  <p>Every chord in the 94 local renditions that chords-db lacks, most used first.</p>
+  {{SONGS}}
+  <h2 id="types">New types, on C</h2>
+  <p>Each type the generator adds, on one root. The other eleven roots are the same search moved along the neck,
+  apart from the open shapes.</p>
+  {{TYPES}}
+  <h2 id="slash">Slash chords, a sample</h2>
+  <p>48 drawn at random from the {{N_SLASH}} slash chords generated.</p>
+  {{SLASH}}
+</main>
+<div class="bar">
+  <span id="count">Nothing flagged</span>
+  <span><button class="ghost" id="clear" type="button">Clear</button> <button id="copy" type="button">Copy list</button></span>
+  <textarea id="list" readonly aria-label="Flagged shapes"></textarea>
+</div>
+<script>
+{
+  const key = 'chord-review-flags';
+  let flags = [];
+  try { flags = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { flags = []; }
+  const buttons = [...document.querySelectorAll('.shape')];
+  const count = document.getElementById('count');
+  const list = document.getElementById('list');
+  const show = () => {
+    for (const b of buttons) b.setAttribute('aria-pressed', flags.includes(b.dataset.id) ? 'true' : 'false');
+    count.innerHTML = '';
+    if (flags.length) {
+      const n = document.createElement('b');
+      n.textContent = flags.length;
+      count.append(n, flags.length === 1 ? ' shape flagged' : ' shapes flagged');
+    } else count.textContent = 'Nothing flagged';
+    list.value = flags.join('\n');
+    try { localStorage.setItem(key, JSON.stringify(flags)); } catch (e) {}
+  };
+  for (const b of buttons) b.addEventListener('click', () => {
+    const id = b.dataset.id;
+    flags = flags.includes(id) ? flags.filter(f => f !== id) : [...flags, id];
+    show();
+  });
+  document.getElementById('clear').addEventListener('click', () => { flags = []; list.classList.remove('on'); show(); });
+  document.getElementById('copy').addEventListener('click', async () => {
+    const text = flags.length ? 'Flagged chord shapes:\n' + flags.join('\n') : 'No shapes flagged.';
+    try { await navigator.clipboard.writeText(text); document.getElementById('copy').textContent = 'Copied'; }
+    catch (e) { list.classList.add('on'); list.select(); }
+    setTimeout(() => { document.getElementById('copy').textContent = 'Copy list'; }, 1500);
+  });
+  show();
+}
+</script>
+</body>
+</html>
