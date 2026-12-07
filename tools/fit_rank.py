@@ -9,10 +9,10 @@ import sys
 import numpy as np
 
 sys.path.insert(0, ".")
-from songsi_chords import chordsdb, rank
-from songsi_chords.compare import absolute, db_symbol
-from songsi_chords.theory import parse
-from songsi_chords.voicing import voicings
+from chords import chordsdb, rank
+from chords.compare import absolute, db_symbol
+from chords.theory import parse
+from chords.voicing import voicings
 
 db = chordsdb.load(sys.argv[1])
 FIRST_ONLY = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0

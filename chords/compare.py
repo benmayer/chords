@@ -1,6 +1,6 @@
 """Check 2 of the plan: generate the chords chords-db has and see whether our choice includes its voicings.
 
-    python -m songsi_chords.compare path/to/guitar.json
+    python -m chords.compare path/to/guitar.json
 """
 from __future__ import annotations
 

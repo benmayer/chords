@@ -1,6 +1,6 @@
-"""Generates the voicings chords-db lacks and writes them for songsi and for the Figma widget.
+"""Generates the voicings chords-db lacks and writes them as static files, one a root, and for a Figma widget.
 
-    python -m songsi_chords.build --db guitar.json --songsi out/songsi/v1 --figma out/figma/chord-data.json
+    python -m chords.build --db guitar.json --roots out/v1 --figma out/figma/chord-data.json
 """
 from __future__ import annotations
 
@@ -93,7 +93,7 @@ def generate(db: dict, approved=None) -> dict[str, dict[str, list[dict]]]:
     return out
 
 
-def write_songsi(generated: dict, dest: Path) -> None:
+def write_roots(generated: dict, dest: Path) -> None:
     """The app's static files: index.json names every generated chord by root; one file a root (C.json, Cs.json
     …) holds them as guitar.json holds a key's."""
     dest.mkdir(parents=True, exist_ok=True)
@@ -121,7 +121,7 @@ def write_figma(db: dict, generated: dict, dest: Path) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", required=True, help="chords-db's lib/guitar.json")
-    ap.add_argument("--songsi", type=Path, help="folder for the app's files, e.g. web/public/chords/v1")
+    ap.add_argument("--roots", type=Path, help="folder for index.json, aliases.json and one file a root, e.g. out/v1")
     ap.add_argument("--figma", type=Path, help="the widget's chord-data.json")
     ap.add_argument("--reference", type=Path,
                     help="the collections (reference/): only shapes they list for the chord, not every known grip")
@@ -132,8 +132,8 @@ def main() -> None:
     n = sum(len(c) for c in generated.values())
     v = sum(len(x) for c in generated.values() for x in c.values())
     print(f"generated {n} chords, {v} voicings")
-    if a.songsi:
-        write_songsi(generated, a.songsi)
+    if a.roots:
+        write_roots(generated, a.roots)
     if a.figma:
         write_figma(db, generated, a.figma)
 

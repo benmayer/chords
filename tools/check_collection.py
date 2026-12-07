@@ -1,7 +1,7 @@
 """Check 3 of the plan: is each generated voicing in T-vK/chord-collection (jguitar's, scraped)? Local only: the
 collection lives in reference/, git-ignored, and nothing of it is written out.
 
-    python tools/check_collection.py out/songsi/v1 reference/chord-collection/chords.complete.json
+    python tools/check_collection.py out/v1 reference/chord-collection/chords.complete.json
 """
 import collections
 import json
@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, ".")
-from songsi_chords.theory import KEYS, parse
+from chords.theory import KEYS, parse
 
 out, coll = Path(sys.argv[1]), json.loads(Path(sys.argv[2]).read_text())
 

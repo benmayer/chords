@@ -1,9 +1,9 @@
 import pytest
 
-from songsi_chords.build import ALIASES, TYPES, check, symbol
-from songsi_chords.rank import best
-from songsi_chords.theory import parse
-from songsi_chords.voicing import finger, voicings
+from chords.build import ALIASES, TYPES, check, symbol
+from chords.rank import best
+from chords.theory import parse
+from chords.voicing import finger, voicings
 
 
 def test_types_read_as_written():
@@ -60,8 +60,8 @@ def test_fingering():
 
 
 def test_difficulty():
-    from songsi_chords.rank import difficulty
-    from songsi_chords.voicing import Voicing
+    from chords.rank import difficulty
+    from chords.voicing import Voicing
     shape = lambda frets: Voicing(frets, *finger(frets))
     assert difficulty(shape((-1, 3, 2, 0, 1, 0))) == 1   # C
     assert difficulty(shape((1, 3, 3, 2, 1, 1))) == 2    # F
@@ -71,7 +71,7 @@ def test_difficulty():
 
 
 def test_grips_hold_anywhere_on_the_neck():
-    from songsi_chords.grips import Grips, grip
+    from chords.grips import Grips, grip
     assert grip((1, 3, 3, 2, 1, 1)) == grip((8, 10, 10, 9, 8, 8)) == (1, 3, 3, 2, 1, 1)
     assert grip((-1, 3, 2, 0, 1, 0)) == (-1, 3, 2, 0, 1, 0)   # an open string can't move
     grips = Grips.load()
@@ -79,7 +79,7 @@ def test_grips_hold_anywhere_on_the_neck():
 
 
 def test_extreme_shapes_only_when_there_is_no_other():
-    from songsi_chords.rank import difficulty
+    from chords.rank import difficulty
     for sym in ("C", "Am7/G", "Cm7add4", "Aadd#11", "Bbm7b5/E"):
         levels = [difficulty(v) for v in best(parse(sym))]
         assert 4 not in levels or set(levels) == {4}, sym

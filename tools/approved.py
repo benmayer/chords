@@ -2,7 +2,7 @@
 and szaza's copy of it. A voicing counts when a reference has the same frets for a chord with the same notes and
 bass, under any name (Am7/G and C6/G are one chord). Local only: the references stay in reference/.
 
-    python tools/approved.py out/songsi/v1 guitar.json reference/
+    python tools/approved.py out/v1 guitar.json reference/
 """
 import collections
 import json
@@ -11,8 +11,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, ".")
-from songsi_chords import chordsdb
-from songsi_chords.theory import KEYS, NOTE_PC, parse
+from chords import chordsdb
+from chords.theory import KEYS, NOTE_PC, parse
 
 out, db_path, ref = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
 

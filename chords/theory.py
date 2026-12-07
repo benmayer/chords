@@ -1,6 +1,6 @@
 """Chord symbols to notes: which notes a voicing must sound, which it may, and which must be lowest.
 
-A symbol is a root, a type read part by part (as songsi's pipeline reads it: `m7add4` is a minor seventh with an
+A symbol is a root, a type read part by part (as chord sheets write it: `m7add4` is a minor seventh with an
 added 4th) and an optional bass. Intervals are semitones above the root.
 """
 from __future__ import annotations

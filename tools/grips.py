@@ -1,4 +1,4 @@
-"""Writes songsi_chords/grips.txt: every grip in chords-db and the collections in reference/, local only.
+"""Writes chords/grips.txt: every grip in chords-db and the collections in reference/, local only.
 
     python tools/grips.py guitar.json reference/
 """
@@ -6,8 +6,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, ".")
-from songsi_chords.approved import Approved
-from songsi_chords.grips import FILE, grip, write
+from chords.approved import Approved
+from chords.grips import FILE, grip, write
 
 
 

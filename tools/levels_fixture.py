@@ -1,7 +1,7 @@
 """Writes shapes with their difficulty level, for the app's test of its copy of rank.difficulty: every chords-db
 shape on C and F#, and 50 generated shapes of each level.
 
-    python tools/levels_fixture.py guitar.json out/songsi/v1 <app>/test/fixtures/chord_levels.json
+    python tools/levels_fixture.py guitar.json out/v1 <app>/test/fixtures/chord_levels.json
 """
 import json
 import random
@@ -9,11 +9,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, ".")
-from songsi_chords import chordsdb
-from songsi_chords.approved import absolute
-from songsi_chords.rank import difficulty
-from songsi_chords.theory import KEYS
-from songsi_chords.voicing import Voicing
+from chords import chordsdb
+from chords.approved import absolute
+from chords.rank import difficulty
+from chords.theory import KEYS
+from chords.voicing import Voicing
 
 db_path, out, dest = (Path(a) for a in sys.argv[1:4])
 
