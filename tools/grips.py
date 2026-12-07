@@ -1,6 +1,6 @@
 """Writes songsi_chords/grips.txt: every grip in chords-db and the collections in reference/, local only.
 
-    python tools/grips.py ~/Files/Projects/songsi/app/assets/chords/guitar.json reference/
+    python tools/grips.py guitar.json reference/
 """
 import sys
 from pathlib import Path

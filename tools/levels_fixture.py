@@ -1,8 +1,7 @@
 """Writes shapes with their difficulty level, for the app's test of its copy of rank.difficulty: every chords-db
 shape on C and F#, and 50 generated shapes of each level.
 
-    python tools/levels_fixture.py ~/Files/Projects/songsi/app/assets/chords/guitar.json out/songsi/v1 \\
-        ~/Files/Projects/songsi/app/test/fixtures/chord_levels.json
+    python tools/levels_fixture.py guitar.json out/songsi/v1 <app>/test/fixtures/chord_levels.json
 """
 import json
 import random
@@ -10,6 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, ".")
+from songsi_chords import chordsdb
 from songsi_chords.approved import absolute
 from songsi_chords.rank import difficulty
 from songsi_chords.theory import KEYS
@@ -24,7 +24,7 @@ def level(v: dict) -> int:
 
 
 rows = []
-db = json.loads(db_path.read_text())
+db = chordsdb.load(db_path)
 for key in ("C", "F#"):
     for vs in db[key].values():
         rows += [{**v, "level": level(v)} for v in vs]

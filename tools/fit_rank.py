@@ -9,12 +9,12 @@ import sys
 import numpy as np
 
 sys.path.insert(0, ".")
-from songsi_chords import rank
+from songsi_chords import chordsdb, rank
 from songsi_chords.compare import absolute, db_symbol
 from songsi_chords.theory import parse
 from songsi_chords.voicing import voicings
 
-db = json.load(open(sys.argv[1]))
+db = chordsdb.load(sys.argv[1])
 FIRST_ONLY = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0
 names = None
 groups = []   # (key, X, positive weights, frets, chord)

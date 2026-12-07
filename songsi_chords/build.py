@@ -1,6 +1,6 @@
 """Generates the voicings chords-db lacks and writes them for songsi and for the Figma widget.
 
-    python -m songsi_chords.build --db guitar.json --songsi out/songsi --figma out/figma/chord-data.json
+    python -m songsi_chords.build --db guitar.json --songsi out/songsi/v1 --figma out/figma/chord-data.json
 """
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 from . import __version__
+from . import chordsdb
 from .approved import Approved
 from .grips import Grips
 from .rank import best
@@ -119,13 +120,13 @@ def write_figma(db: dict, generated: dict, dest: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--db", required=True, help="chords-db's guitar.json, as songsi bundles it")
+    ap.add_argument("--db", required=True, help="chords-db's lib/guitar.json")
     ap.add_argument("--songsi", type=Path, help="folder for the app's files, e.g. web/public/chords/v1")
     ap.add_argument("--figma", type=Path, help="the widget's chord-data.json")
     ap.add_argument("--reference", type=Path,
                     help="the collections (reference/): only shapes they list for the chord, not every known grip")
     a = ap.parse_args()
-    db = json.loads(Path(a.db).read_text())
+    db = chordsdb.load(a.db)
     approved = Approved.load(Path(a.db), a.reference) if a.reference else Grips.load()
     generated = generate(db, approved)
     n = sum(len(c) for c in generated.values())

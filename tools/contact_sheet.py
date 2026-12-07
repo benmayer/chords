@@ -3,7 +3,7 @@ the local renditions use, then every new type on one root, then a sample of slas
 lists is marked (local check 3); the others need Ben's yes.
 
     python tools/contact_sheet.py out/songsi/v1 reference/chord-collection/chords.complete.json \
-        ~/Files/Projects/songsi/pipeline/data/renditions out/contact-sheet.html
+        <songsi>/pipeline/data/renditions out/contact-sheet.html
 """
 import collections
 import html
@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, ".")
+from songsi_chords import chordsdb
 from songsi_chords.build import ALIASES, TYPES
 from songsi_chords.theory import KEYS, NOTE_PC, parse
 
@@ -117,7 +118,7 @@ for sym, n in uses.most_common():
     if name in gen[key]:
         songs.append(card(sym, key, name, f"{n} uses"))
 
-db_types = set(json.loads(Path(sys.argv[5]).read_text())["C"]) if len(sys.argv) > 5 else set()
+db_types = set(chordsdb.load(sys.argv[5])["C"]) if len(sys.argv) > 5 else set()
 new_types = [t for t in TYPES if t not in db_types and t in gen["C"]]
 types = [card("C" + t, "C", t) for t in new_types]
 

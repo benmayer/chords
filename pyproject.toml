@@ -1,7 +1,7 @@
 [project]
-name = "songsi-chords"
+name = "chords"
 version = "1.0.0"
-description = "Guitar chord shapes worked out from a chord's notes, in chords-db's format, for songsi and the Figma widget"
+description = "Guitar chord shapes worked out from a chord's notes, in chords-db's format"
 requires-python = ">=3.11"
 dependencies = []
 

@@ -1,10 +1,8 @@
-# songsi-chords
+# chords
 
-Guitar chord shapes for chords chords-db doesn't have, worked out from each chord's notes, in chords-db's format.
-One build writes the files for the songsi app and the data for the Guitar Chords Figma widget.
-
-The plan behind it: `docs/plans/chord-generator.md` in the songsi repo. How the app uses the files:
-`docs/plans/chord-shapes-app.md` there.
+Guitar chord shapes for the chords [chords-db](https://github.com/tombatossals/chords-db) doesn't have, worked out
+from each chord's notes, in chords-db's format. One build writes the files for the [songsi](https://songsi.app) app
+(served at songsi.app/chords/v1/) and the data for a Guitar Chords Figma widget.
 
 ## What it builds
 
@@ -47,8 +45,14 @@ Python 3.11 or later. The generator itself has no dependencies.
 uv sync                      # or: pip install pytest numpy
 ```
 
-The build needs nothing else. The reference collections are only for writing `grips.txt` and for the checks in
-`tools/`. They stay on this machine, in the git-ignored `reference/` folder. Never commit or ship them:
+The build reads chords-db's chords, to leave them out and to put them first in the Figma data:
+
+```sh
+curl -LO https://raw.githubusercontent.com/tombatossals/chords-db/master/lib/guitar.json
+```
+
+It needs nothing else. The reference collections are only for writing `grips.txt` and for the checks in `tools/`.
+They stay on your machine, in the git-ignored `reference/` folder; don't commit or ship them:
 
 ```sh
 git clone https://github.com/T-vK/chord-collection.git reference/chord-collection
@@ -58,13 +62,11 @@ git clone https://github.com/szaza/guitar-chords-db-json.git reference/guitar-ch
 `reference/jguitar-live.json` holds chords looked up by hand on jguitar.com that the T-vK scrape lacks (it covers
 62 chord types). Its format is `{"Aadd#11": ["5-4-2-2-4-x", …]}`, low E first.
 
-chords-db comes from the songsi repo: `app/assets/chords/guitar.json`.
-
 ## Build
 
 ```sh
 python -m songsi_chords.build \
-  --db ~/Files/Projects/songsi/app/assets/chords/guitar.json \
+  --db guitar.json \
   --songsi out/songsi/v1 \
   --figma out/figma/chord-data.json
 ```
@@ -93,12 +95,11 @@ Frets are low E first, -1 muted and 0 open, relative to `baseFret` when it's abo
 The songsi files are served from songsi.app/chords/v1/, on Cloudflare's CDN:
 
 1. Build, and run the tests.
-2. In the songsi repo, on a `web-` branch from staging, copy `out/songsi/v1/` to `web/public/chords/v1/`. Open a PR
-   into staging.
+2. Copy `out/songsi/v1/` to songsi's `web/public/chords/v1/`, on a `web-` branch with a PR into staging.
 3. It goes live with the next website deploy.
 
-A change to the files' format goes in `v2/`, with the app pointing at it (`chordShapesUrl` in `app/lib/config.dart`),
-so app versions already out keep reading `v1/`.
+A change to the files' format goes in `v2/`, with the app pointing at it, so app versions already out keep reading
+`v1/`.
 
 For the Figma widget, copy `out/figma/chord-data.json` to `widget-src/chord-data.json` in its repo.
 

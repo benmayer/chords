@@ -1,4 +1,4 @@
-"""How many generated voicings a reference also lists: chords-db (songsi's guitar.json), jguitar (T-vK's scrape)
+"""How many generated voicings a reference also lists: chords-db (its guitar.json), jguitar (T-vK's scrape)
 and szaza's copy of it. A voicing counts when a reference has the same frets for a chord with the same notes and
 bass, under any name (Am7/G and C6/G are one chord). Local only: the references stay in reference/.
 
@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, ".")
+from songsi_chords import chordsdb
 from songsi_chords.theory import KEYS, NOTE_PC, parse
 
 out, db_path, ref = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
@@ -39,7 +40,7 @@ def add(name, sym, frets):
         skipped[name] += 1
 
 
-for key, types in json.loads(db_path.read_text()).items():
+for key, types in chordsdb.load(db_path).items():
     for suf, vs in types.items():
         t = {"major": "", "minor": "m"}.get(suf, suf)
         for v in vs:
@@ -55,11 +56,6 @@ for f in (ref / "guitar-chords-db-json").glob("*/*.json"):
     bass = "/" + m.group(2).upper() if m.group(2) else ""
     for p in d["positions"]:
         add("szaza", d["key"] + t + bass, tuple(fret[c] for c in p["frets"]))
-
-song_syms = collections.Counter()
-for f in Path("/Users/ben-macbook-air/Files/Projects/songsi/pipeline/data/renditions").glob("*.json"):
-    for x in json.loads(f.read_text())["chords"]:
-        song_syms[x["symbol"]] += 1
 
 stats = collections.Counter()
 per_chord = collections.Counter()

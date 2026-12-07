@@ -5,9 +5,9 @@
 from __future__ import annotations
 
 import collections
-import json
 import sys
 
+from . import chordsdb
 from .theory import parse
 from .rank import best, ranked
 from .voicing import TUNING
@@ -34,7 +34,7 @@ def lowest_is_bass(frets, chord) -> bool:
 
 
 def main(path: str) -> None:
-    db = json.load(open(path))
+    db = chordsdb.load(path)
     stats = collections.Counter()
     ranks = []
     misses = []

@@ -10,6 +10,7 @@ import json
 import re
 from pathlib import Path
 
+from . import chordsdb
 from .theory import Chord, parse
 
 Key = tuple[frozenset[int], int]
@@ -47,7 +48,7 @@ class Approved:
     @classmethod
     def load(cls, chords_db: Path, reference: Path) -> "Approved":
         a = cls()
-        for k, types in json.loads(chords_db.read_text()).items():
+        for k, types in chordsdb.load(chords_db).items():
             for suffix, vs in types.items():
                 if suffix == "alt":
                     continue
